@@ -1,0 +1,20 @@
+# Release Checklist
+
+Before deploy:
+
+- Tests pass.
+- `composer analyse` passes.
+- `composer lint` passes.
+- `npm run check` passes.
+- `npm run typecheck` passes.
+- `npm run build` passes.
+- Migrations are reviewed.
+- Environment variables are updated.
+- Object storage is configured for persistent files.
+
+After deploy:
+
+- `php artisan migrate --force` has run.
+- Queue workers are running if needed.
+- Scheduler is enabled if needed.
+- Smoke test login, dashboard redirects, and critical workflows.
