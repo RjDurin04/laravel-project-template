@@ -14,7 +14,7 @@ export default function AdminDashboard() {
             <Head title="Admin Dashboard" />
             <div className="flex h-full flex-1 flex-col gap-4 p-4">
                 <div>
-                    <h1 className="text-2xl font-semibold">Admin Dashboard</h1>
+                    <h1 className="font-semibold text-2xl">Admin Dashboard</h1>
                     <p className="text-muted-foreground text-sm">
                         Manage users, permissions, reports, and system settings.
                     </p>
@@ -24,13 +24,13 @@ export default function AdminDashboard() {
                     {stats.map((item) => (
                         <Card key={item.label} className="rounded-lg">
                             <CardHeader className="flex flex-row items-center justify-between space-y-0">
-                                <CardTitle className="text-sm font-medium">
+                                <CardTitle className="font-medium text-sm">
                                     {item.label}
                                 </CardTitle>
-                                <item.icon className="text-muted-foreground size-4" />
+                                <item.icon className="size-4 text-muted-foreground" />
                             </CardHeader>
                             <CardContent>
-                                <div className="text-2xl font-semibold">
+                                <div className="font-semibold text-2xl">
                                     {item.value}
                                 </div>
                             </CardContent>
