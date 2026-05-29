@@ -58,10 +58,7 @@ export default function Profile({
                                     placeholder="Full name"
                                 />
 
-                                <InputError
-                                    className="mt-2"
-                                    message={errors.name}
-                                />
+                                <InputError className="mt-2" message={errors.name} />
                             </div>
 
                             <div className="grid gap-2">
@@ -78,42 +75,33 @@ export default function Profile({
                                     placeholder="Email address"
                                 />
 
-                                <InputError
-                                    className="mt-2"
-                                    message={errors.email}
-                                />
+                                <InputError className="mt-2" message={errors.email} />
                             </div>
 
-                            {mustVerifyEmail &&
-                                auth.user.email_verified_at === null && (
-                                    <div>
-                                        <p className="-mt-4 text-muted-foreground text-sm">
-                                            Your email address is unverified.{' '}
-                                            <Link
-                                                href={send()}
-                                                as="button"
-                                                className="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
-                                            >
-                                                Click here to re-send the
-                                                verification email.
-                                            </Link>
-                                        </p>
+                            {mustVerifyEmail && auth.user.email_verified_at === null && (
+                                <div>
+                                    <p className="-mt-4 text-muted-foreground text-sm">
+                                        Your email address is unverified.{' '}
+                                        <Link
+                                            href={send()}
+                                            as="button"
+                                            className="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
+                                        >
+                                            Click here to re-send the verification email.
+                                        </Link>
+                                    </p>
 
-                                        {status ===
-                                            'verification-link-sent' && (
-                                            <div className="mt-2 font-medium text-green-600 text-sm">
-                                                A new verification link has been
-                                                sent to your email address.
-                                            </div>
-                                        )}
-                                    </div>
-                                )}
+                                    {status === 'verification-link-sent' && (
+                                        <div className="mt-2 font-medium text-green-600 text-sm">
+                                            A new verification link has been sent to your email
+                                            address.
+                                        </div>
+                                    )}
+                                </div>
+                            )}
 
                             <div className="flex items-center gap-4">
-                                <Button
-                                    disabled={processing}
-                                    data-test="update-profile-button"
-                                >
+                                <Button disabled={processing} data-test="update-profile-button">
                                     Save
                                 </Button>
                             </div>

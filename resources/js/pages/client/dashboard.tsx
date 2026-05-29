@@ -16,8 +16,7 @@ export default function ClientDashboard() {
                 <div>
                     <h1 className="font-semibold text-2xl">Client Dashboard</h1>
                     <p className="text-muted-foreground text-sm">
-                        A clean starting point for authenticated client-facing
-                        workflows.
+                        A clean starting point for authenticated client-facing workflows.
                     </p>
                 </div>
 
@@ -25,15 +24,11 @@ export default function ClientDashboard() {
                     {stats.map((item) => (
                         <Card key={item.label} className="rounded-lg">
                             <CardHeader className="flex flex-row items-center justify-between space-y-0">
-                                <CardTitle className="font-medium text-sm">
-                                    {item.label}
-                                </CardTitle>
+                                <CardTitle className="font-medium text-sm">{item.label}</CardTitle>
                                 <item.icon className="size-4 text-muted-foreground" />
                             </CardHeader>
                             <CardContent>
-                                <div className="font-semibold text-2xl">
-                                    {item.value}
-                                </div>
+                                <div className="font-semibold text-2xl">{item.value}</div>
                             </CardContent>
                         </Card>
                     ))}

@@ -13,8 +13,8 @@ export default function PasskeyRegistration({ onSuccess }: Props) {
     const [name, setName] = useState(() => {
         const ua = navigator.userAgent;
 
-        const browser = ['Chrome', 'Firefox', 'Safari', 'Edge', 'Opera'].find(
-            (browser) => new RegExp(browser).test(ua),
+        const browser = ['Chrome', 'Firefox', 'Safari', 'Edge', 'Opera'].find((browser) =>
+            new RegExp(browser).test(ua),
         );
 
         const os = ['iPhone', 'iPad', 'Android', 'Mac', 'Windows'].find((os) =>

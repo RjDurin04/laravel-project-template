@@ -16,8 +16,7 @@ export default function StaffDashboard() {
                 <div>
                     <h1 className="font-semibold text-2xl">Staff Dashboard</h1>
                     <p className="text-muted-foreground text-sm">
-                        A focused workspace for operational users and reporting
-                        tasks.
+                        A focused workspace for operational users and reporting tasks.
                     </p>
                 </div>
 
@@ -25,15 +24,11 @@ export default function StaffDashboard() {
                     {stats.map((item) => (
                         <Card key={item.label} className="rounded-lg">
                             <CardHeader className="flex flex-row items-center justify-between space-y-0">
-                                <CardTitle className="font-medium text-sm">
-                                    {item.label}
-                                </CardTitle>
+                                <CardTitle className="font-medium text-sm">{item.label}</CardTitle>
                                 <item.icon className="size-4 text-muted-foreground" />
                             </CardHeader>
                             <CardContent>
-                                <div className="font-semibold text-2xl">
-                                    {item.value}
-                                </div>
+                                <div className="font-semibold text-2xl">{item.value}</div>
                             </CardContent>
                         </Card>
                     ))}

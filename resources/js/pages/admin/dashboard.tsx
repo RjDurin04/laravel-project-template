@@ -24,15 +24,11 @@ export default function AdminDashboard() {
                     {stats.map((item) => (
                         <Card key={item.label} className="rounded-lg">
                             <CardHeader className="flex flex-row items-center justify-between space-y-0">
-                                <CardTitle className="font-medium text-sm">
-                                    {item.label}
-                                </CardTitle>
+                                <CardTitle className="font-medium text-sm">{item.label}</CardTitle>
                                 <item.icon className="size-4 text-muted-foreground" />
                             </CardHeader>
                             <CardContent>
-                                <div className="font-semibold text-2xl">
-                                    {item.value}
-                                </div>
+                                <div className="font-semibold text-2xl">{item.value}</div>
                             </CardContent>
                         </Card>
                     ))}

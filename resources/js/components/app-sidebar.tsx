@@ -64,9 +64,7 @@ export function AppSidebar() {
                   },
               ]
             : []),
-        ...(roles.includes('client') ||
-        roles.includes('staff') ||
-        roles.includes('admin')
+        ...(roles.includes('client') || roles.includes('staff') || roles.includes('admin')
             ? [
                   {
                       title: 'Client',
