@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\Permission;
 use App\Enums\UserStatus;
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,7 +18,7 @@ use Spatie\Permission\Traits\HasRoles;
 
 #[Fillable(['name', 'email', 'password', 'status'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
-class User extends Authenticatable implements PasskeyUser
+class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasRoles, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
@@ -49,9 +50,9 @@ class User extends Authenticatable implements PasskeyUser
     public function dashboardRouteName(): string
     {
         return match (true) {
-            $this->hasRole('admin') => 'admin.dashboard',
-            $this->hasRole('staff') => 'staff.dashboard',
-            $this->hasRole('client') => 'client.dashboard',
+            $this->can(Permission::AccessAdmin->value) => 'admin.dashboard',
+            $this->can(Permission::AccessStaff->value) => 'staff.dashboard',
+            $this->can(Permission::AccessClient->value) => 'client.dashboard',
             default => 'dashboard',
         };
     }

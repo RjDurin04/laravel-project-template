@@ -21,6 +21,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { Permission } from '@/types/enums/permission';
 import type { NavItem } from '@/types';
 
 const footerNavItems: NavItem[] = [
@@ -38,7 +39,7 @@ const footerNavItems: NavItem[] = [
 
 export function AppSidebar() {
     const { auth } = usePage().props;
-    const roles = auth.user?.roles ?? [];
+    const permissions = auth.user?.permissions ?? [];
 
     const mainNavItems: NavItem[] = [
         {
@@ -46,7 +47,7 @@ export function AppSidebar() {
             href: dashboard(),
             icon: LayoutGrid,
         },
-        ...(roles.includes('admin')
+        ...(permissions.includes(Permission.AccessAdmin)
             ? [
                   {
                       title: 'Admin',
@@ -55,7 +56,7 @@ export function AppSidebar() {
                   },
               ]
             : []),
-        ...(roles.includes('staff') || roles.includes('admin')
+        ...(permissions.includes(Permission.AccessStaff)
             ? [
                   {
                       title: 'Staff',
@@ -64,7 +65,7 @@ export function AppSidebar() {
                   },
               ]
             : []),
-        ...(roles.includes('client') || roles.includes('staff') || roles.includes('admin')
+        ...(permissions.includes(Permission.AccessClient)
             ? [
                   {
                       title: 'Client',

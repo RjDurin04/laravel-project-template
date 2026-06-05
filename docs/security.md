@@ -10,3 +10,4 @@
 - Use HTTPS everywhere.
 - Use real mail credentials in production.
 - Store persistent files in object storage on Laravel Cloud.
+- Follow `docs/authentication.md` before changing guards, login, recovery, MFA, sessions, or account-state behavior.

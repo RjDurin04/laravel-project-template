@@ -11,6 +11,7 @@ Before deploy:
 - Migrations are reviewed.
 - Environment variables are updated.
 - Object storage is configured for persistent files.
+- Authentication checklist in `docs/authentication.md` is still accurate for any changed auth behavior.
 
 After deploy:
 

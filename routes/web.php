@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\Permission;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Client\DashboardController as ClientDashboardController;
 use App\Http\Controllers\DashboardController;
@@ -12,15 +13,18 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 
     Route::get('admin/dashboard', AdminDashboardController::class)
-        ->middleware('role:admin')
+        ->middleware([
+            'starter.permission:'.Permission::AccessAdmin->value,
+            'privileged.mfa',
+        ])
         ->name('admin.dashboard');
 
     Route::get('staff/dashboard', StaffDashboardController::class)
-        ->middleware('role:staff|admin')
+        ->middleware('starter.permission:'.Permission::AccessStaff->value)
         ->name('staff.dashboard');
 
     Route::get('client/dashboard', ClientDashboardController::class)
-        ->middleware('role:client|staff|admin')
+        ->middleware('starter.permission:'.Permission::AccessClient->value)
         ->name('client.dashboard');
 });
 

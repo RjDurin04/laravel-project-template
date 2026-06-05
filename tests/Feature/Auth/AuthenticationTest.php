@@ -30,6 +30,12 @@ class AuthenticationTest extends TestCase
 
         $this->assertAuthenticated();
         $response->assertRedirect(route('dashboard', absolute: false));
+
+        $this->assertDatabaseHas('auth_audit_logs', [
+            'event' => 'login_success',
+            'target_user_id' => $user->id,
+            'success' => true,
+        ]);
     }
 
     public function test_users_with_two_factor_enabled_are_redirected_to_two_factor_challenge()
@@ -57,12 +63,47 @@ class AuthenticationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->post(route('login.store'), [
+        $response = $this->post(route('login.store'), [
             'email' => $user->email,
             'password' => 'wrong-password',
         ]);
 
         $this->assertGuest();
+        $response->assertSessionHasErrors(['email' => __('auth.failed')]);
+
+        $this->assertDatabaseHas('auth_audit_logs', [
+            'event' => 'login_failure',
+            'target_user_id' => $user->id,
+            'success' => false,
+            'failure_reason_code' => 'invalid_credentials',
+        ]);
+    }
+
+    public function test_inactive_account_states_cannot_authenticate(): void
+    {
+        $users = [
+            User::factory()->inactive()->create(),
+            User::factory()->suspended()->create(),
+            User::factory()->banned()->create(),
+            User::factory()->deactivated()->create(),
+        ];
+
+        foreach ($users as $user) {
+            $response = $this->post(route('login.store'), [
+                'email' => $user->email,
+                'password' => 'password',
+            ]);
+
+            $this->assertGuest();
+            $response->assertSessionHasErrors(['email' => __('auth.failed')]);
+
+            $this->assertDatabaseHas('auth_audit_logs', [
+                'event' => 'login_failure',
+                'target_user_id' => $user->id,
+                'success' => false,
+                'failure_reason_code' => 'account_not_active',
+            ]);
+        }
     }
 
     public function test_users_can_logout()
@@ -74,6 +115,12 @@ class AuthenticationTest extends TestCase
         $response->assertRedirect(route('home'));
 
         $this->assertGuest();
+
+        $this->assertDatabaseHas('auth_audit_logs', [
+            'event' => 'logout',
+            'target_user_id' => $user->id,
+            'success' => true,
+        ]);
     }
 
     public function test_users_are_rate_limited()

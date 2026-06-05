@@ -96,6 +96,12 @@ class SecurityTest extends TestCase
             ->assertRedirect(route('security.edit'));
 
         $this->assertTrue(Hash::check('new-password', $user->refresh()->password));
+
+        $this->assertDatabaseHas('auth_audit_logs', [
+            'event' => 'password_changed',
+            'target_user_id' => $user->id,
+            'success' => true,
+        ]);
     }
 
     public function test_correct_password_must_be_provided_to_update_password()

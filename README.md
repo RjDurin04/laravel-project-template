@@ -78,3 +78,5 @@ php artisan migrate --force
 Configure queue workers and the scheduler in the Laravel Cloud dashboard. Do not add Supervisor, manual crontab entries, or `php artisan queue:restart` to Cloud deploy commands.
 
 See the `docs/` directory for environment, deployment, queue, scheduler, security, backup, and architecture notes.
+
+Authentication rules and project auth defaults live in `docs/authentication.md`.
