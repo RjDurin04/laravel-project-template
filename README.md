@@ -12,26 +12,33 @@ A production-ready Laravel 13 starter for real business systems. It uses React 1
 
 ## Quick Start
 
-```bash
-composer install
-npm install
-copy .env.example .env
-```
+1. **Install dependencies and copy configuration**:
+   ```bash
+   composer install
+   npm install
+   copy .env.example .env
+   ```
 
-Create your local PostgreSQL database:
+2. **Configure your database**:
+   - **Option A: SQLite (Default)**: No extra configuration needed. The local setup script will automatically create `database/database.sqlite`.
+   - **Option B: PostgreSQL / MySQL**:
+     Create your database:
+     ```sql
+     CREATE DATABASE my_laravel_project;
+     ```
+     Then edit [.env](file:///c:/Projects/laravel_template/.env) to update your database credentials.
 
-```sql
-CREATE DATABASE my_laravel_project;
-```
+3. **Run local setup** (generates the `APP_KEY`, links storage, and runs migrations/seeders):
+   ```bash
+   composer setup:local
+   ```
 
-Update `.env` with your database credentials, then run the first-time local setup:
+4. **Start the development servers**:
+   ```bash
+   composer dev
+   ```
 
-```bash
-composer setup:local
-composer dev
-```
-
-Visit `http://localhost:8000`.
+5. Visit `http://localhost:8000` in your browser.
 
 ## Default Local Accounts
 
