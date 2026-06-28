@@ -46,7 +46,6 @@ These are seeded only for `local` and `testing` environments:
 
 ```text
 Admin:  admin@example.com  / password
-Staff:  staff@example.com  / password
 Client: client@example.com / password
 ```
 

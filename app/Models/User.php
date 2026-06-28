@@ -51,7 +51,6 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     {
         return match (true) {
             $this->can(Permission::AccessAdmin->value) => 'admin.dashboard',
-            $this->can(Permission::AccessStaff->value) => 'staff.dashboard',
             $this->can(Permission::AccessClient->value) => 'client.dashboard',
             default => 'dashboard',
         };

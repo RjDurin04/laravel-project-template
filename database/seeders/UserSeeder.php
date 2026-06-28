@@ -13,7 +13,6 @@ class UserSeeder extends Seeder
     {
         $users = [
             ['name' => 'Admin User', 'email' => 'admin@example.com', 'role' => 'admin'],
-            ['name' => 'Staff User', 'email' => 'staff@example.com', 'role' => 'staff'],
             ['name' => 'Client User', 'email' => 'client@example.com', 'role' => 'client'],
         ];
 

@@ -26,18 +26,6 @@ class PermissionDashboardAccessTest extends TestCase
             ->assertRedirect(route('admin.dashboard'));
     }
 
-    public function test_staff_permission_cannot_visit_admin_dashboard(): void
-    {
-        $this->seed(RolePermissionSeeder::class);
-
-        $staff = User::factory()->create();
-        $staff->assignRole('staff');
-
-        $this->actingAs($staff)
-            ->get(route('admin.dashboard'))
-            ->assertForbidden();
-    }
-
     public function test_client_permission_can_visit_client_dashboard(): void
     {
         $this->seed(RolePermissionSeeder::class);

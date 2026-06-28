@@ -13,7 +13,6 @@ This starter follows a permission-first rule:
 Seeded roles:
 
 - `admin`
-- `staff`
 - `client`
 
 Permissions live in `App\Enums\Permission` and are seeded by `Database\Seeders\RolePermissionSeeder`.

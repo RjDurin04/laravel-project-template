@@ -1,7 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
     BookOpen,
-    BriefcaseBusiness,
     FolderGit2,
     LayoutGrid,
     ShieldCheck,
@@ -53,15 +52,6 @@ export function AppSidebar() {
                       title: 'Admin',
                       href: '/admin/dashboard',
                       icon: ShieldCheck,
-                  },
-              ]
-            : []),
-        ...(permissions.includes(Permission.AccessStaff)
-            ? [
-                  {
-                      title: 'Staff',
-                      href: '/staff/dashboard',
-                      icon: BriefcaseBusiness,
                   },
               ]
             : []),
