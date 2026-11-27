@@ -1,7 +1,7 @@
-import { Check, Circle } from 'lucide-react';
+import { Check, Circle, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-type PasswordCheck = {
+export type PasswordCheck = {
     id: string;
     label: string;
     met: boolean;
@@ -11,10 +11,11 @@ type Props = {
     password: string;
     passwordConfirmation?: string;
     passwordRules: string;
+    showErrors?: boolean;
     className?: string;
 };
 
-function parsePasswordChecks(
+export function parsePasswordChecks(
     password: string,
     passwordRules: string,
     passwordConfirmation?: string,
@@ -110,10 +111,21 @@ function parsePasswordChecks(
     return checks;
 }
 
+export function arePasswordRequirementsMet(
+    password: string,
+    passwordRules: string,
+    passwordConfirmation?: string,
+): boolean {
+    const checks = parsePasswordChecks(password, passwordRules, passwordConfirmation);
+
+    return checks.length > 0 && checks.every((check) => check.met);
+}
+
 export default function PasswordRequirements({
     password,
     passwordConfirmation,
     passwordRules,
+    showErrors = false,
     className,
 }: Props) {
     const checks = parsePasswordChecks(password, passwordRules, passwordConfirmation);
@@ -121,6 +133,8 @@ export default function PasswordRequirements({
     if (checks.length === 0) {
         return null;
     }
+
+    const hasInput = showErrors || password.length > 0 || (passwordConfirmation?.length ?? 0) > 0;
 
     return (
         <ul
@@ -137,11 +151,15 @@ export default function PasswordRequirements({
                         'flex items-center gap-1.5 transition-colors',
                         check.met
                             ? 'text-emerald-600 dark:text-emerald-400'
-                            : 'text-muted-foreground',
+                            : hasInput
+                              ? 'text-destructive'
+                              : 'text-muted-foreground',
                     )}
                 >
                     {check.met ? (
                         <Check className="size-3.5 shrink-0" aria-hidden="true" />
+                    ) : hasInput ? (
+                        <X className="size-3.5 shrink-0" aria-hidden="true" />
                     ) : (
                         <Circle className="size-3 shrink-0 opacity-60" aria-hidden="true" />
                     )}

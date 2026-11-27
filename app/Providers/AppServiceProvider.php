@@ -41,11 +41,7 @@ class AppServiceProvider extends ServiceProvider
             app()->isProduction(),
         );
 
-        Password::defaults(function (): ?Password {
-            if (app()->environment('local', 'testing')) {
-                return null;
-            }
-
+        Password::defaults(function (): Password {
             $rule = Password::min(12)
                 ->mixedCase()
                 ->letters()

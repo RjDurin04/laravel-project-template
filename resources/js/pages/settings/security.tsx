@@ -14,7 +14,9 @@ import ManagePasskeys from '@/components/manage-passkeys';
 import type { Props as ManageTwoFactorProps } from '@/components/manage-two-factor';
 import ManageTwoFactor from '@/components/manage-two-factor';
 import PasswordInput from '@/components/password-input';
-import PasswordRequirements from '@/components/password-requirements';
+import PasswordRequirements, {
+    arePasswordRequirementsMet,
+} from '@/components/password-requirements';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { edit } from '@/routes/security';
@@ -27,9 +29,15 @@ type Props = {
 export default function Security(props: Props) {
     const passwordInput = useRef<HTMLInputElement>(null);
     const currentPasswordInput = useRef<HTMLInputElement>(null);
+    const [currentPassword, setCurrentPassword] = useState('');
     const [password, setPassword] = useState('');
     const [passwordConfirmation, setPasswordConfirmation] = useState('');
     const { errors: pageErrors } = usePage<{ errors: Record<string, string | undefined> }>().props;
+    const isPasswordValid = arePasswordRequirementsMet(
+        password,
+        props.passwordRules,
+        passwordConfirmation,
+    );
 
     return (
         <>
@@ -59,10 +67,12 @@ export default function Security(props: Props) {
                     resetOnError={['password', 'password_confirmation', 'current_password']}
                     resetOnSuccess
                     onSuccess={() => {
+                        setCurrentPassword('');
                         setPassword('');
                         setPasswordConfirmation('');
                     }}
                     onError={(errors) => {
+                        setCurrentPassword('');
                         setPassword('');
                         setPasswordConfirmation('');
 
@@ -89,16 +99,14 @@ export default function Security(props: Props) {
                                             id="current_password"
                                             ref={currentPasswordInput}
                                             name="current_password"
+                                            value={currentPassword}
+                                            onChange={(e) => setCurrentPassword(e.target.value)}
                                             autoComplete="current-password"
                                             placeholder="Current password"
                                         />
                                     </FormField>
 
-                                    <FormField
-                                        label="New password"
-                                        htmlFor="password"
-                                        error={errors.password}
-                                    >
+                                    <FormField label="New password" htmlFor="password">
                                         <PasswordInput
                                             id="password"
                                             ref={passwordInput}
@@ -108,13 +116,17 @@ export default function Security(props: Props) {
                                             autoComplete="new-password"
                                             placeholder="New password"
                                             passwordrules={props.passwordRules}
+                                            aria-invalid={
+                                                (password.length > 0 && !isPasswordValid) ||
+                                                Boolean(errors.password) ||
+                                                undefined
+                                            }
                                         />
                                     </FormField>
 
                                     <FormField
                                         label="Confirm password"
                                         htmlFor="password_confirmation"
-                                        error={errors.password_confirmation}
                                     >
                                         <PasswordInput
                                             id="password_confirmation"
@@ -126,6 +138,12 @@ export default function Security(props: Props) {
                                             autoComplete="new-password"
                                             placeholder="Confirm password"
                                             passwordrules={props.passwordRules}
+                                            aria-invalid={
+                                                (passwordConfirmation.length > 0 &&
+                                                    password !== passwordConfirmation) ||
+                                                Boolean(errors.password_confirmation) ||
+                                                undefined
+                                            }
                                         />
                                     </FormField>
                                 </div>
@@ -134,6 +152,9 @@ export default function Security(props: Props) {
                                     password={password}
                                     passwordConfirmation={passwordConfirmation}
                                     passwordRules={props.passwordRules}
+                                    showErrors={Boolean(
+                                        errors.password || errors.password_confirmation,
+                                    )}
                                     className="bg-muted/25 rounded-md border px-3 py-2"
                                 />
                             </SectionCardContent>
@@ -141,7 +162,11 @@ export default function Security(props: Props) {
                             <SectionCardFooter>
                                 <Button
                                     size="sm"
-                                    disabled={processing}
+                                    disabled={
+                                        processing ||
+                                        currentPassword.length === 0 ||
+                                        !isPasswordValid
+                                    }
                                     className="w-full sm:w-auto"
                                     data-test="update-password-button"
                                 >

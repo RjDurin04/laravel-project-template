@@ -63,7 +63,7 @@ npm run typecheck
 
 ## Laravel Cloud Notes
 
-Use Cloud Object Storage for uploaded files and persistent generated files. Set `FILESYSTEM_DISK=s3` or the disk name from your Laravel Cloud Object Storage configuration. Do not rely on local storage for uploads in production.
+Use Cloudflare R2 / Cloud Object Storage for uploaded files and persistent generated files. Set `FILESYSTEM_DISK=r2` (or the disk name from your Laravel Cloud Object Storage configuration). Do not rely on local storage for uploads in production.
 
 Run cache commands during the build step and run only migrations during deploy:
 

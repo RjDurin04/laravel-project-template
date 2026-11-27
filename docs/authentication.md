@@ -61,6 +61,7 @@ Sensitive system type:
 ## Implementation Rules
 
 - Browser authentication uses Fortify, the `web` guard, database-backed sessions, CSRF protection, and Laravel's password broker.
+- New passwords require at least 12 characters with uppercase, lowercase, numbers, and symbols across all environments (plus breached-password checks via `uncompromised()` in production), with live requirement checklists shown on Registration, Password Reset, and Security Settings forms.
 - Password login and passkey login both deny inactive, suspended, banned, and deactivated users.
 - `email_verified_at` is required for protected app routes because `App\Models\User` implements `MustVerifyEmail`.
 - Two-factor authentication (TOTP) is controlled by `AUTH_TWO_FACTOR_ENABLED` in `.env` (default `false`). When disabled, Fortify 2FA routes, Security Settings 2FA UI, and privileged MFA checks are inactive; when enabled, privileged access requires confirmed two-factor authentication.

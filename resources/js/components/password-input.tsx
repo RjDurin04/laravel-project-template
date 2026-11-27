@@ -12,7 +12,7 @@ export default function PasswordInput({
     const [showPassword, setShowPassword] = useState(false);
 
     return (
-        <div className="relative">
+        <div className="relative h-fit w-full">
             <Input
                 type={showPassword ? 'text' : 'password'}
                 className={cn('pr-8 [&::-ms-clear]:hidden [&::-ms-reveal]:hidden', className)}

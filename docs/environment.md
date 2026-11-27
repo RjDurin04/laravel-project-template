@@ -25,10 +25,10 @@ DB_PASSWORD=
 
 Production should set `APP_ENV=production`, `APP_DEBUG=false`, a generated `APP_KEY`, real mail credentials, and production database credentials.
 
-For Laravel Cloud, use Object Storage:
+For production / Laravel Cloud, use Cloudflare R2 Object Storage:
 
 ```env
-FILESYSTEM_DISK=s3
+FILESYSTEM_DISK=r2
 ```
 
 Always store and retrieve files through Laravel's `Storage` facade. Do not hard-code `public_path('uploads/...')` or raw `storage/` paths for persistent production files.
