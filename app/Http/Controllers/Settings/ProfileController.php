@@ -31,22 +31,32 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
-        $emailChanged = $request->user()->isDirty('email');
+        $user = $request->user();
+        $user->fill($request->validated());
+        $emailChanged = $user->isDirty('email');
 
         if ($emailChanged) {
-            $request->user()->email_verified_at = null;
+            $user->email_verified_at = null;
         }
 
-        $request->user()->save();
+        $user->save();
+
+        if ($emailChanged && $user instanceof MustVerifyEmail) {
+            $user->sendEmailVerificationNotification();
+        }
 
         AuthAudit::record($emailChanged ? 'email_changed' : 'profile_updated', [
-            'actor' => $request->user(),
-            'target' => $request->user(),
+            'actor' => $user,
+            'target' => $user,
             'success' => true,
         ]);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('Profile updated.')]);
+        Inertia::flash('toast', [
+            'type' => 'success',
+            'message' => $emailChanged
+                ? __('Profile updated. Please verify your new email address.')
+                : __('Profile updated.'),
+        ]);
 
         return to_route('profile.edit');
     }

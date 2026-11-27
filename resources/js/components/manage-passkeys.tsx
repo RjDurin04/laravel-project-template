@@ -1,7 +1,11 @@
 import { router } from '@inertiajs/react';
 import { KeyRound } from 'lucide-react';
 import { destroy } from '@/actions/Laravel/Passkeys/Http/Controllers/PasskeyRegistrationController';
-import Heading from '@/components/heading';
+import {
+    SectionCard,
+    SectionCardFooter,
+    SectionCardHeader,
+} from '@/components/common/section-card';
 import PasskeyItem from '@/components/passkey-item';
 import PasskeyRegistration from '@/components/passkey-register';
 import type { Passkey } from '@/types/auth';
@@ -13,14 +17,16 @@ export type Props = {
 
 const EmptyState = () => {
     return (
-        <div className="p-8 text-center">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-muted">
-                <KeyRound className="h-7 w-7 text-muted-foreground" />
+        <div className="flex items-center gap-3 px-3.5 py-3 sm:px-4">
+            <div className="bg-muted flex h-8 w-8 shrink-0 items-center justify-center rounded-md">
+                <KeyRound className="text-muted-foreground size-4" />
             </div>
-            <p className="font-medium">No passkeys yet</p>
-            <p className="mt-1 text-muted-foreground text-sm">
-                Add a passkey to sign in without a password
-            </p>
+            <div className="min-w-0">
+                <p className="text-xs font-medium">No passkeys yet</p>
+                <p className="text-muted-foreground text-xs">
+                    Add a passkey to sign in without a password
+                </p>
+            </div>
         </div>
     );
 };
@@ -44,14 +50,13 @@ export default function ManagePasskeys(props: Props) {
     }
 
     return (
-        <div className="space-y-6">
-            <Heading
-                variant="small"
+        <SectionCard>
+            <SectionCardHeader
                 title="Passkeys"
                 description="Manage your passkeys for passwordless sign-in"
             />
 
-            <div className="overflow-hidden rounded-lg border border-border">
+            <div>
                 {passkeys.length > 0 ? (
                     passkeys.map((passkey) => (
                         <PasskeyItem key={passkey.id} passkey={passkey} onDelete={handleDelete} />
@@ -61,7 +66,9 @@ export default function ManagePasskeys(props: Props) {
                 )}
             </div>
 
-            <PasskeyRegistration onSuccess={handleRegisterSuccess} />
-        </div>
+            <SectionCardFooter className="justify-start">
+                <PasskeyRegistration onSuccess={handleRegisterSuccess} />
+            </SectionCardFooter>
+        </SectionCard>
     );
 }

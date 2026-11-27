@@ -114,4 +114,16 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Authentication Audit Log Retention
+    |--------------------------------------------------------------------------
+    |
+    | The number of days to retain authentication audit log entries before
+    | the scheduled `model:prune` task removes older records.
+    |
+    */
+
+    'audit_log_retention_days' => (int) env('AUTH_AUDIT_RETENTION_DAYS', 90),
+
 ];

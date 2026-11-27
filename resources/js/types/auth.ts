@@ -1,16 +1,17 @@
+import type { UserStatus } from '@/types/enums/user-status';
+
 export type User = {
     id: number;
     name: string;
     email: string;
     avatar?: string;
-    status: 'active' | 'inactive' | 'banned';
+    status: `${UserStatus}`;
     email_verified_at: string | null;
+    two_factor_enabled: boolean;
     roles: string[];
     permissions: string[];
-    two_factor_enabled?: boolean;
-    created_at: string;
-    updated_at: string;
-    [key: string]: unknown;
+    created_at: string | null;
+    updated_at: string | null;
 };
 
 export type Auth = {

@@ -8,17 +8,17 @@ export default function Heading({
     variant?: 'default' | 'small';
 }) {
     return (
-        <header className={variant === 'small' ? '' : 'mb-8 space-y-0.5'}>
+        <header className={variant === 'small' ? 'space-y-0.5' : 'mb-3 space-y-0.5 sm:mb-4'}>
             <h2
                 className={
                     variant === 'small'
-                        ? 'mb-0.5 font-medium text-base'
-                        : 'font-semibold text-xl tracking-tight'
+                        ? 'text-sm leading-tight font-semibold'
+                        : 'text-base font-semibold tracking-tight sm:text-lg'
                 }
             >
                 {title}
             </h2>
-            {description && <p className="text-muted-foreground text-sm">{description}</p>}
+            {description && <p className="text-muted-foreground text-xs">{description}</p>}
         </header>
     );
 }

@@ -17,12 +17,12 @@ import { Spinner } from '@/components/ui/spinner';
 import { useAppearance } from '@/hooks/use-appearance';
 import { useClipboard } from '@/hooks/use-clipboard';
 import { OTP_MAX_LENGTH } from '@/hooks/use-two-factor-auth';
-import { confirm } from '@/routes/two-factor';
+import { confirm } from '@/lib/two-factor-routes';
 
 function GridScanIcon() {
     return (
-        <div className="mb-3 rounded-full border border-border bg-card p-0.5 shadow-sm">
-            <div className="relative overflow-hidden rounded-full border border-border bg-muted p-2.5">
+        <div className="border-border bg-card mb-3 rounded-full border p-0.5 shadow-sm">
+            <div className="border-border bg-muted relative overflow-hidden rounded-full border p-2.5">
                 <div className="absolute inset-0 grid grid-cols-5 opacity-50">
                     <div className="border-border border-r last:border-r-0" />
                     <div className="border-border border-r last:border-r-0" />
@@ -37,7 +37,7 @@ function GridScanIcon() {
                     <div className="border-border border-b last:border-b-0" />
                     <div className="border-border border-b last:border-b-0" />
                 </div>
-                <ScanLine className="relative z-20 size-6 text-foreground" />
+                <ScanLine className="text-foreground relative z-20 size-6" />
             </div>
         </div>
     );
@@ -81,31 +81,31 @@ function TwoFactorSetupStep({
                 <AlertError errors={errors} />
             ) : (
                 <>
-                    <div className="mx-auto flex max-w-md overflow-hidden">
-                        <div className="mx-auto aspect-square w-64 rounded-lg border border-border">
-                            <div className="z-10 flex h-full w-full items-center justify-center p-5">
+                    <div className="mx-auto flex max-w-full overflow-hidden">
+                        <div className="border-border mx-auto aspect-square w-44 rounded-lg border sm:w-52">
+                            <div className="z-10 flex h-full w-full items-center justify-center p-3">
                                 {qrCodeElement}
                             </div>
                         </div>
                     </div>
 
-                    <div className="flex w-full space-x-5">
+                    <div className="flex w-full">
                         <Button className="w-full" onClick={onNextStep}>
                             {buttonText}
                         </Button>
                     </div>
 
                     <div className="relative flex w-full items-center justify-center">
-                        <div className="absolute inset-0 top-1/2 h-px w-full bg-border" />
-                        <span className="relative bg-card px-2 py-1">
+                        <div className="bg-border absolute inset-0 top-1/2 h-px w-full" />
+                        <span className="bg-background text-muted-foreground relative px-2 py-0.5 text-xs">
                             or, enter the code manually
                         </span>
                     </div>
 
-                    <div className="flex w-full space-x-2">
-                        <div className="flex w-full items-stretch overflow-hidden rounded-xl border border-border">
+                    <div className="flex w-full">
+                        <div className="border-border flex w-full items-stretch overflow-hidden rounded-lg border">
                             {!manualSetupKey ? (
-                                <div className="flex h-full w-full items-center justify-center bg-muted p-3">
+                                <div className="bg-muted flex h-full w-full items-center justify-center p-2.5">
                                     <Spinner />
                                 </div>
                             ) : (
@@ -114,14 +114,14 @@ function TwoFactorSetupStep({
                                         type="text"
                                         readOnly
                                         value={manualSetupKey}
-                                        className="h-full w-full bg-background p-3 text-foreground outline-none"
+                                        className="bg-background text-foreground h-full min-w-0 flex-1 px-2.5 py-2 text-xs outline-none sm:text-sm"
                                     />
                                     <button
                                         type="button"
                                         onClick={() => copy(manualSetupKey)}
-                                        className="border-border border-l px-3 hover:bg-muted"
+                                        className="border-border hover:bg-muted shrink-0 border-l px-2.5"
                                     >
-                                        <IconComponent className="w-4" />
+                                        <IconComponent className="w-3.5" />
                                     </button>
                                 </>
                             )}
@@ -303,7 +303,7 @@ export default function TwoFactorSetupModal({
                     </DialogDescription>
                 </DialogHeader>
 
-                <div className="flex flex-col items-center space-y-5">
+                <div className="flex flex-col items-center space-y-3">
                     {showVerificationStep ? (
                         <TwoFactorVerificationStep
                             onClose={handleClose}

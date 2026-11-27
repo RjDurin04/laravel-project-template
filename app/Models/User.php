@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Enums\Permission;
 use App\Enums\UserStatus;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -45,14 +44,5 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             : UserStatus::from((string) $this->status);
 
         return $status === UserStatus::Active;
-    }
-
-    public function dashboardRouteName(): string
-    {
-        return match (true) {
-            $this->can(Permission::AccessAdmin->value) => 'admin.dashboard',
-            $this->can(Permission::AccessClient->value) => 'client.dashboard',
-            default => 'dashboard',
-        };
     }
 }

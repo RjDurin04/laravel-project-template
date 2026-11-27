@@ -1,13 +1,13 @@
 # Laravel React Business Template
 
-A production-ready Laravel 13 starter for real business systems. It uses React 19, TypeScript, Inertia 3, Tailwind CSS 4, Fortify authentication, role-based dashboards, Spatie permissions, typed DTOs, API versioning, Pest/PHPUnit tests, Larastan, and Laravel Cloud-aware deployment notes.
+A production-ready Laravel 13 starter for real business systems. It uses React 19, TypeScript, Inertia 3, Tailwind CSS 4, Fortify authentication, a permission-gated admin dashboard, Spatie permissions, typed DTOs, API versioning, Pest/PHPUnit tests, Larastan, and Laravel Cloud-aware deployment notes.
 
 ## Requirements
 
 - PHP 8.4+
 - Composer
 - Node.js 20.19+ and npm
-- PostgreSQL for local development
+- SQLite (default) or PostgreSQL / MySQL
 - Git
 
 ## Quick Start
@@ -26,7 +26,7 @@ A production-ready Laravel 13 starter for real business systems. It uses React 1
      ```sql
      CREATE DATABASE my_laravel_project;
      ```
-     Then edit [.env](file:///c:/Projects/laravel_template/.env) to update your database credentials.
+     Then edit `.env` to update your database credentials.
 
 3. **Run local setup** (generates the `APP_KEY`, links storage, and runs migrations/seeders):
    ```bash
@@ -45,8 +45,7 @@ A production-ready Laravel 13 starter for real business systems. It uses React 1
 These are seeded only for `local` and `testing` environments:
 
 ```text
-Admin:  admin@example.com  / password
-Client: client@example.com / password
+Admin: admin@example.com / password
 ```
 
 ## Useful Commands
@@ -74,6 +73,7 @@ composer install --no-dev --optimize-autoloader
 npm ci
 npm run build
 php artisan config:cache
+php artisan event:cache
 php artisan route:cache
 php artisan view:cache
 
@@ -85,4 +85,4 @@ Configure queue workers and the scheduler in the Laravel Cloud dashboard. Do not
 
 See the `docs/` directory for environment, deployment, queue, scheduler, security, backup, and architecture notes.
 
-Authentication rules and project auth defaults live in `docs/authentication.md`.
+Authentication rules and project auth defaults live in `docs/authentication.md`. Two-factor authentication is off by default and can be toggled on or off via `AUTH_TWO_FACTOR_ENABLED=true|false` in `.env`.

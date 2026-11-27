@@ -6,6 +6,8 @@ use App\Enums\Permission;
 use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Laravel\Fortify\Features;
 use Symfony\Component\HttpFoundation\Response;
 
 class EnsurePrivilegedUserHasMfa
@@ -21,6 +23,10 @@ class EnsurePrivilegedUserHasMfa
      */
     public function handle(Request $request, Closure $next): Response
     {
+        if (! Features::enabled(Features::twoFactorAuthentication())) {
+            return $next($request);
+        }
+
         $user = $request->user();
 
         if (! $user instanceof User || ! $this->requiresMfa($user)) {
@@ -31,13 +37,17 @@ class EnsurePrivilegedUserHasMfa
             return $next($request);
         }
 
+        $message = 'Two-factor authentication is required for this area.';
+
         if ($request->expectsJson()) {
-            abort(403, 'Two-factor authentication is required for this area.');
+            abort(403, $message);
         }
+
+        Inertia::flash('toast', ['type' => 'warning', 'message' => __($message)]);
 
         return redirect()
             ->route('security.edit')
-            ->withErrors(['two_factor' => 'Two-factor authentication is required for this area.']);
+            ->withErrors(['two_factor' => $message]);
     }
 
     private function requiresMfa(User $user): bool

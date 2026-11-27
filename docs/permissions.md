@@ -13,14 +13,13 @@ This starter follows a permission-first rule:
 Seeded roles:
 
 - `admin`
-- `client`
 
 Permissions live in `App\Enums\Permission` and are seeded by `Database\Seeders\RolePermissionSeeder`.
 
 There is no duplicate `users.role` column. Use roles and permissions from Spatie's tables. Assign roles for grouping:
 
 ```php
-$user->assignRole('staff');
+$user->assignRole('admin');
 ```
 
 Check permissions for access:

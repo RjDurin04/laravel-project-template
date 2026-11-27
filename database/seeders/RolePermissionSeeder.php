@@ -20,12 +20,7 @@ class RolePermissionSeeder extends Seeder
             ]);
 
         $admin = Role::findOrCreate('admin', 'web');
-        $client = Role::findOrCreate('client', 'web');
 
         $admin->syncPermissions($permissions->values()->all());
-
-        $client->syncPermissions([
-            PermissionEnum::AccessClient->value,
-        ]);
     }
 }

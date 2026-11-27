@@ -31,7 +31,7 @@ export function NavFooter({
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
-                                    {item.icon && <item.icon className="h-5 w-5" />}
+                                    {item.icon && <item.icon className="h-4 w-4" />}
                                     <span>{item.title}</span>
                                 </a>
                             </SidebarMenuButton>

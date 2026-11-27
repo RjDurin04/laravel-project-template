@@ -15,5 +15,9 @@ export function AppShell({ children, variant = 'sidebar' }: Props) {
         return <div className="flex min-h-screen w-full flex-col">{children}</div>;
     }
 
-    return <SidebarProvider defaultOpen={isOpen}>{children}</SidebarProvider>;
+    return (
+        <SidebarProvider defaultOpen={isOpen} className="h-svh max-h-svh overflow-hidden">
+            {children}
+        </SidebarProvider>
+    );
 }

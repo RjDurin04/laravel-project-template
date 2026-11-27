@@ -1,6 +1,18 @@
 # Environment
 
-Local development defaults to PostgreSQL, database-backed sessions/cache, and synchronous queues for a low-friction first run.
+Local development defaults to SQLite, database-backed sessions/cache, and synchronous queues for a zero-config first run (`composer setup:local`):
+
+```env
+DB_CONNECTION=sqlite
+
+SESSION_DRIVER=database
+CACHE_STORE=database
+QUEUE_CONNECTION=sync
+FILESYSTEM_DISK=public
+AUTH_TWO_FACTOR_ENABLED=false
+```
+
+To use PostgreSQL or MySQL locally instead, uncomment the corresponding block in `.env`:
 
 ```env
 DB_CONNECTION=pgsql
@@ -9,11 +21,6 @@ DB_PORT=5432
 DB_DATABASE=my_laravel_project
 DB_USERNAME=postgres
 DB_PASSWORD=
-
-SESSION_DRIVER=database
-CACHE_STORE=database
-QUEUE_CONNECTION=sync
-FILESYSTEM_DISK=public
 ```
 
 Production should set `APP_ENV=production`, `APP_DEBUG=false`, a generated `APP_KEY`, real mail credentials, and production database credentials.

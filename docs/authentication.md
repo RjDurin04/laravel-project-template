@@ -29,7 +29,7 @@ Registration enabled: yes
 
 Email verification required: yes
 
-MFA required: yes for privileged/admin access; optional for non-privileged accounts
+MFA enabled: toggled via `AUTH_TWO_FACTOR_ENABLED` (default `false`; when `true`, required for privileged/admin access and optional for non-privileged accounts)
 
 Remember me enabled: yes for normal browser login; do not rely on it as recent authentication
 
@@ -45,7 +45,7 @@ Impersonation enabled: no
 
 Tenant or team auth enabled: no
 
-Admin panel protected by MFA: yes
+Admin panel protected by MFA: yes when `AUTH_TWO_FACTOR_ENABLED=true`
 
 Sensitive system type:
 
@@ -63,8 +63,9 @@ Sensitive system type:
 - Browser authentication uses Fortify, the `web` guard, database-backed sessions, CSRF protection, and Laravel's password broker.
 - Password login and passkey login both deny inactive, suspended, banned, and deactivated users.
 - `email_verified_at` is required for protected app routes because `App\Models\User` implements `MustVerifyEmail`.
-- Privileged access is permission-based and requires confirmed two-factor authentication.
-- Authentication-sensitive events are recorded in `auth_audit_logs` without storing passwords, reset tokens, MFA codes, recovery codes, plain API tokens, or raw session IDs.
+- Two-factor authentication (TOTP) is controlled by `AUTH_TWO_FACTOR_ENABLED` in `.env` (default `false`). When disabled, Fortify 2FA routes, Security Settings 2FA UI, and privileged MFA checks are inactive; when enabled, privileged access requires confirmed two-factor authentication.
+- Password changes and password resets rotate the `remember_token` and revoke other active database sessions for that user.
+- Authentication-sensitive events are recorded in `auth_audit_logs` via `App\Listeners\AuthAuditSubscriber` without storing passwords, reset tokens, MFA codes, recovery codes, plain API tokens, or raw session IDs, and are pruned daily according to `AUTH_AUDIT_RETENTION_DAYS` (default `90`).
 - Frontend permissions only hide or show UI. Backend routes, controllers, policies, middleware, and permissions remain the security boundary.
 - Add Sanctum or Passport only when authenticated API behavior is required. Token abilities must not replace user permissions.
 

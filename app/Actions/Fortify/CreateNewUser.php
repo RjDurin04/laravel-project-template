@@ -8,7 +8,6 @@ use App\Enums\UserStatus;
 use App\Models\User;
 use Illuminate\Support\Facades\Validator;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
-use Spatie\Permission\Models\Role;
 
 class CreateNewUser implements CreatesNewUsers
 {
@@ -26,17 +25,11 @@ class CreateNewUser implements CreatesNewUsers
             'password' => $this->passwordRules(),
         ])->validate();
 
-        $user = User::create([
+        return User::create([
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => $input['password'],
             'status' => UserStatus::Active,
         ]);
-
-        if (Role::query()->where('name', 'client')->where('guard_name', 'web')->exists()) {
-            $user->assignRole('client');
-        }
-
-        return $user;
     }
 }

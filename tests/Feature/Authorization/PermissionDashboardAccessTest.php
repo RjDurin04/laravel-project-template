@@ -6,6 +6,7 @@ use App\Enums\Permission as PermissionEnum;
 use App\Models\User;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Fortify\Features;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 use Tests\TestCase;
@@ -14,7 +15,7 @@ class PermissionDashboardAccessTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_dashboard_redirects_users_to_their_permission_dashboard(): void
+    public function test_admin_can_visit_dashboard_directly(): void
     {
         $this->seed(RolePermissionSeeder::class);
 
@@ -23,24 +24,33 @@ class PermissionDashboardAccessTest extends TestCase
 
         $this->actingAs($admin)
             ->get(route('dashboard'))
-            ->assertRedirect(route('admin.dashboard'));
+            ->assertOk();
     }
 
-    public function test_client_permission_can_visit_client_dashboard(): void
+    public function test_admin_can_visit_admin_dashboard_without_two_factor_when_two_factor_feature_is_disabled(): void
     {
         $this->seed(RolePermissionSeeder::class);
 
-        $client = User::factory()->create();
-        $client->assignRole('client');
+        config(['fortify.features' => [
+            Features::registration(),
+            Features::resetPasswords(),
+            Features::emailVerification(),
+            Features::passkeys(['confirmPassword' => true]),
+        ]]);
 
-        $this->actingAs($client)
-            ->get(route('client.dashboard'))
+        $admin = User::factory()->create();
+        $admin->assignRole('admin');
+
+        $this->actingAs($admin)
+            ->get(route('admin.dashboard'))
             ->assertOk();
     }
 
     public function test_direct_admin_permission_can_visit_admin_dashboard_without_admin_role(): void
     {
         $this->seed(RolePermissionSeeder::class);
+
+        $this->enableTwoFactorFeature();
 
         $user = User::factory()->withTwoFactor()->create();
         $user->givePermissionTo(PermissionEnum::AccessAdmin->value);
@@ -50,9 +60,11 @@ class PermissionDashboardAccessTest extends TestCase
             ->assertOk();
     }
 
-    public function test_admin_permission_requires_two_factor_to_visit_admin_dashboard(): void
+    public function test_admin_permission_requires_two_factor_to_visit_admin_dashboard_when_feature_is_enabled(): void
     {
         $this->seed(RolePermissionSeeder::class);
+
+        $this->enableTwoFactorFeature();
 
         $admin = User::factory()->create();
         $admin->assignRole('admin');
@@ -78,5 +90,19 @@ class PermissionDashboardAccessTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.dashboard'))
             ->assertForbidden();
+    }
+
+    private function enableTwoFactorFeature(): void
+    {
+        config(['fortify.features' => [
+            Features::registration(),
+            Features::resetPasswords(),
+            Features::emailVerification(),
+            Features::twoFactorAuthentication([
+                'confirm' => true,
+                'confirmPassword' => true,
+            ]),
+            Features::passkeys(['confirmPassword' => true]),
+        ]]);
     }
 }

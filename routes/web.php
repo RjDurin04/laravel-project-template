@@ -2,7 +2,6 @@
 
 use App\Enums\Permission;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-use App\Http\Controllers\Client\DashboardController as ClientDashboardController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,10 +16,6 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
             'privileged.mfa',
         ])
         ->name('admin.dashboard');
-
-    Route::get('client/dashboard', ClientDashboardController::class)
-        ->middleware('starter.permission:'.Permission::AccessClient->value)
-        ->name('client.dashboard');
 });
 
 require __DIR__.'/settings.php';

@@ -1,5 +1,5 @@
 import { Form, Head } from '@inertiajs/react';
-import InputError from '@/components/input-error';
+import { FormField } from '@/components/forms/form-field';
 import PasskeyVerify from '@/components/passkey-verify';
 import PasswordInput from '@/components/password-input';
 import TextLink from '@/components/text-link';
@@ -24,12 +24,11 @@ export default function Login({ status, canResetPassword }: Props) {
 
             <PasskeyVerify />
 
-            <Form {...store.form()} resetOnSuccess={['password']} className="flex flex-col gap-6">
+            <Form {...store.form()} resetOnSuccess={['password']} className="flex flex-col gap-3">
                 {({ processing, errors }) => (
                     <>
-                        <div className="grid gap-6">
-                            <div className="grid gap-2">
-                                <Label htmlFor="email">Email address</Label>
+                        <div className="grid gap-3">
+                            <FormField label="Email address" htmlFor="email" error={errors.email}>
                                 <Input
                                     id="email"
                                     type="email"
@@ -39,18 +38,20 @@ export default function Login({ status, canResetPassword }: Props) {
                                     autoComplete="email"
                                     placeholder="email@example.com"
                                 />
-                                <InputError message={errors.email} />
-                            </div>
+                            </FormField>
 
-                            <div className="grid gap-2">
-                                <div className="flex items-center">
-                                    <Label htmlFor="password">Password</Label>
-                                    {canResetPassword && (
-                                        <TextLink href={request()} className="ml-auto text-sm">
+                            <FormField
+                                label="Password"
+                                htmlFor="password"
+                                error={errors.password}
+                                action={
+                                    canResetPassword && (
+                                        <TextLink href={request()} className="text-xs">
                                             Forgot your password?
                                         </TextLink>
-                                    )}
-                                </div>
+                                    )
+                                }
+                            >
                                 <PasswordInput
                                     id="password"
                                     name="password"
@@ -58,17 +59,16 @@ export default function Login({ status, canResetPassword }: Props) {
                                     autoComplete="current-password"
                                     placeholder="Password"
                                 />
-                                <InputError message={errors.password} />
-                            </div>
+                            </FormField>
 
-                            <div className="flex items-center space-x-3">
+                            <div className="flex items-center space-x-2">
                                 <Checkbox id="remember" name="remember" />
                                 <Label htmlFor="remember">Remember me</Label>
                             </div>
 
                             <Button
                                 type="submit"
-                                className="mt-4 w-full"
+                                className="w-full"
                                 disabled={processing}
                                 data-test="login-button"
                             >
@@ -77,7 +77,7 @@ export default function Login({ status, canResetPassword }: Props) {
                             </Button>
                         </div>
 
-                        <div className="text-center text-muted-foreground text-sm">
+                        <div className="text-muted-foreground text-center text-xs">
                             Don't have an account? <TextLink href={register()}>Sign up</TextLink>
                         </div>
                     </>
@@ -85,7 +85,7 @@ export default function Login({ status, canResetPassword }: Props) {
             </Form>
 
             {status && (
-                <div className="mb-4 text-center font-medium text-green-600 text-sm">{status}</div>
+                <div className="mb-4 text-center text-sm font-medium text-green-600">{status}</div>
             )}
         </>
     );

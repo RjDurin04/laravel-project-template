@@ -1,8 +1,7 @@
 import { Link } from '@inertiajs/react';
+import { Palette, ShieldCheck, User } from 'lucide-react';
 import type { PropsWithChildren } from 'react';
-import Heading from '@/components/heading';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { cn, toUrl } from '@/lib/utils';
 import { edit as editAppearance } from '@/routes/appearance';
@@ -14,17 +13,17 @@ const sidebarNavItems: NavItem[] = [
     {
         title: 'Profile',
         href: edit(),
-        icon: null,
+        icon: User,
     },
     {
         title: 'Security',
         href: editSecurity(),
-        icon: null,
+        icon: ShieldCheck,
     },
     {
         title: 'Appearance',
         href: editAppearance(),
-        icon: null,
+        icon: Palette,
     },
 ];
 
@@ -32,35 +31,48 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
     const { isCurrentOrParentUrl } = useCurrentUrl();
 
     return (
-        <div className="px-4 py-6">
-            <Heading title="Settings" description="Manage your profile and account settings" />
+        <div className="mx-auto w-full max-w-5xl px-3 py-3 sm:px-5 sm:py-4">
+            <header className="mb-4 border-b pb-3">
+                <h1 className="text-[15px] font-semibold tracking-tight">Settings</h1>
+                <p className="text-muted-foreground mt-0.5 text-xs">
+                    Manage your profile, security, and appearance preferences.
+                </p>
+            </header>
 
-            <div className="flex flex-col lg:flex-row lg:space-x-12">
-                <aside className="w-full max-w-xl lg:w-48">
-                    <nav className="flex flex-col space-x-0 space-y-1" aria-label="Settings">
-                        {sidebarNavItems.map((item) => (
-                            <Button
-                                key={toUrl(item.href)}
-                                size="sm"
-                                variant="ghost"
-                                asChild
-                                className={cn('w-full justify-start', {
-                                    'bg-muted': isCurrentOrParentUrl(item.href),
-                                })}
-                            >
-                                <Link href={item.href}>
-                                    {item.icon && <item.icon className="h-4 w-4" />}
-                                    {item.title}
-                                </Link>
-                            </Button>
-                        ))}
+            <div className="flex flex-col gap-4 md:flex-row md:gap-6">
+                <aside className="w-full md:w-44 md:shrink-0">
+                    <nav
+                        className="flex flex-row gap-1 overflow-x-auto border-b pb-2.5 md:flex-col md:overflow-visible md:border-b-0 md:pb-0"
+                        aria-label="Settings"
+                    >
+                        {sidebarNavItems.map((item) => {
+                            const isActive = isCurrentOrParentUrl(item.href);
+
+                            return (
+                                <Button
+                                    key={toUrl(item.href)}
+                                    size="sm"
+                                    variant="ghost"
+                                    asChild
+                                    className={cn(
+                                        'h-8 shrink-0 justify-start gap-2 px-2.5 text-xs md:w-full',
+                                        isActive
+                                            ? 'bg-muted text-foreground hover:bg-muted font-medium'
+                                            : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground',
+                                    )}
+                                >
+                                    <Link href={item.href}>
+                                        {item.icon && <item.icon className="size-3.5 shrink-0" />}
+                                        {item.title}
+                                    </Link>
+                                </Button>
+                            );
+                        })}
                     </nav>
                 </aside>
 
-                <Separator className="my-6 lg:hidden" />
-
-                <div className="flex-1 md:max-w-2xl">
-                    <section className="max-w-xl space-y-12">{children}</section>
+                <div className="max-w-3xl min-w-0 flex-1">
+                    <section className="space-y-3.5">{children}</section>
                 </div>
             </div>
         </div>

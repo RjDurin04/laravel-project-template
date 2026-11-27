@@ -1,6 +1,6 @@
 import { useHttp } from '@inertiajs/react';
 import { useCallback, useState } from 'react';
-import { qrCode, recoveryCodes, secretKey } from '@/routes/two-factor';
+import { qrCode, recoveryCodes, secretKey } from '@/lib/two-factor-routes';
 
 export type UseTwoFactorAuthReturn = {
     qrCodeSvg: string | null;

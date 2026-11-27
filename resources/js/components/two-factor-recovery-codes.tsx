@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import AlertError from '@/components/alert-error';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { regenerateRecoveryCodes } from '@/routes/two-factor';
+import { regenerateRecoveryCodes } from '@/lib/two-factor-routes';
 
 type Props = {
     recoveryCodesList: string[];
@@ -47,10 +47,10 @@ export default function TwoFactorRecoveryCodes({
     const RecoveryCodeIconComponent = codesAreVisible ? EyeOff : Eye;
 
     return (
-        <Card>
+        <Card className="w-full shadow-none">
             <CardHeader>
-                <CardTitle className="flex gap-3">
-                    <LockKeyhole className="size-4" aria-hidden="true" />
+                <CardTitle className="flex items-center gap-2 text-[13px]">
+                    <LockKeyhole className="size-3.5 shrink-0" aria-hidden="true" />
                     2FA recovery codes
                 </CardTitle>
                 <CardDescription>
@@ -59,14 +59,15 @@ export default function TwoFactorRecoveryCodes({
                 </CardDescription>
             </CardHeader>
             <CardContent>
-                <div className="flex select-none flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-2 select-none sm:flex-row sm:items-center sm:justify-between">
                     <Button
+                        size="sm"
                         onClick={toggleCodesVisibility}
-                        className="w-fit"
+                        className="w-full sm:w-fit"
                         aria-expanded={codesAreVisible}
                         aria-controls="recovery-codes-section"
                     >
-                        <RecoveryCodeIconComponent className="size-4" aria-hidden="true" />
+                        <RecoveryCodeIconComponent className="size-3.5" aria-hidden="true" />
                         {codesAreVisible ? 'Hide' : 'View'} recovery codes
                     </Button>
 
@@ -78,12 +79,14 @@ export default function TwoFactorRecoveryCodes({
                         >
                             {({ processing }) => (
                                 <Button
+                                    size="sm"
                                     variant="secondary"
                                     type="submit"
+                                    className="w-full sm:w-auto"
                                     disabled={processing}
                                     aria-describedby="regenerate-warning"
                                 >
-                                    <RefreshCw /> Regenerate codes
+                                    <RefreshCw className="size-3.5" /> Regenerate codes
                                 </Button>
                             )}
                         </Form>
@@ -94,14 +97,14 @@ export default function TwoFactorRecoveryCodes({
                     className={`relative overflow-hidden transition-all duration-300 ${codesAreVisible ? 'h-auto opacity-100' : 'h-0 opacity-0'}`}
                     aria-hidden={!codesAreVisible}
                 >
-                    <div className="mt-3 space-y-3">
+                    <div className="mt-3 space-y-2.5">
                         {errors?.length ? (
                             <AlertError errors={errors} />
                         ) : (
                             <>
                                 <ul
                                     ref={codesSectionRef}
-                                    className="grid gap-1 rounded-lg bg-muted p-4 font-mono text-sm"
+                                    className="bg-muted grid grid-cols-1 gap-1 rounded-lg p-3 font-mono text-xs sm:grid-cols-2 sm:text-sm"
                                     aria-label="Recovery codes"
                                 >
                                     {recoveryCodesList.length ? (
@@ -117,42 +120,42 @@ export default function TwoFactorRecoveryCodes({
                                             aria-label="Loading recovery codes"
                                         >
                                             <div
-                                                className="h-4 animate-pulse rounded bg-muted-foreground/20"
+                                                className="bg-muted-foreground/20 h-4 animate-pulse rounded"
                                                 aria-hidden="true"
                                             />
                                             <div
-                                                className="h-4 animate-pulse rounded bg-muted-foreground/20"
+                                                className="bg-muted-foreground/20 h-4 animate-pulse rounded"
                                                 aria-hidden="true"
                                             />
                                             <div
-                                                className="h-4 animate-pulse rounded bg-muted-foreground/20"
+                                                className="bg-muted-foreground/20 h-4 animate-pulse rounded"
                                                 aria-hidden="true"
                                             />
                                             <div
-                                                className="h-4 animate-pulse rounded bg-muted-foreground/20"
+                                                className="bg-muted-foreground/20 h-4 animate-pulse rounded"
                                                 aria-hidden="true"
                                             />
                                             <div
-                                                className="h-4 animate-pulse rounded bg-muted-foreground/20"
+                                                className="bg-muted-foreground/20 h-4 animate-pulse rounded"
                                                 aria-hidden="true"
                                             />
                                             <div
-                                                className="h-4 animate-pulse rounded bg-muted-foreground/20"
+                                                className="bg-muted-foreground/20 h-4 animate-pulse rounded"
                                                 aria-hidden="true"
                                             />
                                             <div
-                                                className="h-4 animate-pulse rounded bg-muted-foreground/20"
+                                                className="bg-muted-foreground/20 h-4 animate-pulse rounded"
                                                 aria-hidden="true"
                                             />
                                             <div
-                                                className="h-4 animate-pulse rounded bg-muted-foreground/20"
+                                                className="bg-muted-foreground/20 h-4 animate-pulse rounded"
                                                 aria-hidden="true"
                                             />
                                         </div>
                                     )}
                                 </ul>
 
-                                <div className="select-none text-muted-foreground text-xs">
+                                <div className="text-muted-foreground text-xs select-none">
                                     <p id="regenerate-warning">
                                         Each recovery code can be used once to access your account
                                         and will be removed after use. If you need more, click{' '}

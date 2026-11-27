@@ -1,6 +1,10 @@
 import { Head } from '@inertiajs/react';
 import AppearanceTabs from '@/components/appearance-tabs';
-import Heading from '@/components/heading';
+import {
+    SectionCard,
+    SectionCardContent,
+    SectionCardHeader,
+} from '@/components/common/section-card';
 import { edit as editAppearance } from '@/routes/appearance';
 
 export default function Appearance() {
@@ -10,14 +14,23 @@ export default function Appearance() {
 
             <h1 className="sr-only">Appearance settings</h1>
 
-            <div className="space-y-6">
-                <Heading
-                    variant="small"
-                    title="Appearance settings"
+            <SectionCard>
+                <SectionCardHeader
+                    title="Appearance"
                     description="Update the appearance settings for your account"
                 />
-                <AppearanceTabs />
-            </div>
+
+                <SectionCardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="space-y-0.5">
+                        <p className="text-xs font-medium">Interface theme</p>
+                        <p className="text-muted-foreground text-xs">
+                            Select light, dark, or match your system preference.
+                        </p>
+                    </div>
+
+                    <AppearanceTabs />
+                </SectionCardContent>
+            </SectionCard>
         </>
     );
 }

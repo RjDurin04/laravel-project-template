@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Settings;
 
+use App\Actions\Shared\RevokeOtherUserSessions;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\PasswordUpdateRequest;
 use App\Http\Requests\Settings\TwoFactorAuthenticationRequest;
 use App\Support\AuthAudit;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -54,17 +56,26 @@ class SecurityController extends Controller
     /**
      * Update the user's password.
      */
-    public function update(PasswordUpdateRequest $request): RedirectResponse
-    {
-        $request->user()->update([
+    public function update(
+        PasswordUpdateRequest $request,
+        RevokeOtherUserSessions $revokeOtherUserSessions,
+    ): RedirectResponse {
+        $user = $request->user();
+
+        $user->update([
             'password' => $request->password,
         ]);
 
         $request->session()->regenerate();
+        $request->session()->put([
+            'password_hash_'.Auth::getDefaultDriver() => $user->getAuthPassword(),
+        ]);
+
+        $revokeOtherUserSessions($user, $request->session()->getId());
 
         AuthAudit::record('password_changed', [
-            'actor' => $request->user(),
-            'target' => $request->user(),
+            'actor' => $user,
+            'target' => $user,
             'success' => true,
         ]);
 

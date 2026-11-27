@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
 
 #[Fillable([
@@ -24,6 +26,8 @@ use Illuminate\Database\Eloquent\Model;
 ])]
 class AuthAuditLog extends Model
 {
+    use MassPrunable;
+
     public $timestamps = false;
 
     /**
@@ -39,5 +43,17 @@ class AuthAuditLog extends Model
             'mfa_passed' => 'boolean',
             'created_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Get the prunable model query.
+     *
+     * @return Builder<static>
+     */
+    public function prunable(): Builder
+    {
+        $retentionDays = max(1, (int) config('auth.audit_log_retention_days', 90));
+
+        return static::query()->where('created_at', '<=', now()->subDays($retentionDays));
     }
 }

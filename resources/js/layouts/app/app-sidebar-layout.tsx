@@ -8,9 +8,11 @@ export default function AppSidebarLayout({ children, breadcrumbs = [] }: AppLayo
     return (
         <AppShell variant="sidebar">
             <AppSidebar />
-            <AppContent variant="sidebar" className="overflow-x-hidden">
+            <AppContent variant="sidebar" className="min-h-0 overflow-hidden">
                 <AppSidebarHeader breadcrumbs={breadcrumbs} />
-                {children}
+                <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
+                    <div className="flex min-h-full flex-col">{children}</div>
+                </div>
             </AppContent>
         </AppShell>
     );
